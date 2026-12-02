@@ -1,0 +1,126 @@
+Lab 5 deployment evidence - account 573693339848
+
+===== 0. Model Registry: versions and approval status  (2026-12-02T18:06:48Z) =====
+-------------------------------------------------------
+|                  ListModelPackages                  |
++---+-----------+-------------------------------------+
+|  2|  Approved |  2026-12-02T11:01:49.980000-07:00   |
+|  1|  Approved |  2026-12-02T11:01:02.430000-07:00   |
++---+-----------+-------------------------------------+
+
+===== 1. describe-endpoint: both variants and their weights  (2026-12-02T18:06:49Z) =====
+{
+    "Status": "InService",
+    "Config": "northstar-churn-canary-config",
+    "Variants": [
+        {
+            "Name": "champion",
+            "Weight": 9.0,
+            "Instances": 1
+        },
+        {
+            "Name": "canary",
+            "Weight": 1.0,
+            "Instances": 1
+        }
+    ]
+}
+----------------------------------------------------------------
+|                    DescribeEndpointConfig                    |
++----------+----------------------------+--------------+-------+
+|  champion|  northstar-churn-champion  |  ml.m5.large |  9.0  |
+|  canary  |  northstar-churn-canary    |  ml.m5.large |  1.0  |
++----------+----------------------------+--------------+-------+
+
+===== 2. auto-scaling: register attempt, live targets and policies, quota requests  (2026-12-02T18:06:52Z) =====
+{
+    "ScalableTargetARN": "arn:aws:application-autoscaling:us-east-1:573693339848:scalable-target/056mc356a152986d473380fdc51d5d6c4110"
+}
+{
+    "ScalableTargets": [
+        {
+            "ServiceNamespace": "sagemaker",
+            "ResourceId": "endpoint/northstar-churn-prod/variant/champion",
+            "ScalableDimension": "sagemaker:variant:DesiredInstanceCount",
+            "MinCapacity": 1,
+            "MaxCapacity": 2,
+            "RoleARN": "arn:aws:iam::573693339848:role/aws-service-role/sagemaker.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_SageMakerEndpoint",
+            "CreationTime": "2026-12-02T11:06:19.303000-07:00",
+            "SuspendedState": {
+                "DynamicScalingInSuspended": false,
+                "DynamicScalingOutSuspended": false,
+                "ScheduledScalingSuspended": false
+            },
+            "ScalableTargetARN": "arn:aws:application-autoscaling:us-east-1:573693339848:scalable-target/056mc356a152986d473380fdc51d5d6c4110"
+        }
+    ]
+}
+{
+    "ScalingPolicies": [
+        {
+            "PolicyARN": "arn:aws:autoscaling:us-east-1:573693339848:scalingPolicy:c356a152-986d-4733-80fd-c51d5d6c4110:resource/sagemaker/endpoint/northstar-churn-prod/variant/champion:policyName/northstar-churn-scaling",
+            "PolicyName": "northstar-churn-scaling",
+            "ServiceNamespace": "sagemaker",
+            "ResourceId": "endpoint/northstar-churn-prod/variant/champion",
+            "ScalableDimension": "sagemaker:variant:DesiredInstanceCount",
+            "PolicyType": "TargetTrackingScaling",
+            "TargetTrackingScalingPolicyConfiguration": {
+                "TargetValue": 1000.0,
+                "PredefinedMetricSpecification": {
+                    "PredefinedMetricType": "SageMakerVariantInvocationsPerInstance"
+                },
+                "ScaleOutCooldown": 60,
+                "ScaleInCooldown": 600
+            },
+            "Alarms": [
+                {
+                    "AlarmName": "TargetTracking-endpoint/northstar-churn-prod/variant/champion-AlarmHigh-fa32fa4e-2251-4dc2-8cb6-96d703cd2b3e",
+                    "AlarmARN": "arn:aws:cloudwatch:us-east-1:573693339848:alarm:TargetTracking-endpoint/northstar-churn-prod/variant/champion-AlarmHigh-fa32fa4e-2251-4dc2-8cb6-96d703cd2b3e"
+                },
+                {
+                    "AlarmName": "TargetTracking-endpoint/northstar-churn-prod/variant/champion-AlarmLow-eb6730a0-fb1f-440c-84f7-10e5d23abe88",
+                    "AlarmARN": "arn:aws:cloudwatch:us-east-1:573693339848:alarm:TargetTracking-endpoint/northstar-churn-prod/variant/champion-AlarmLow-eb6730a0-fb1f-440c-84f7-10e5d23abe88"
+                }
+            ],
+            "CreationTime": "2026-12-02T11:06:20.164000-07:00"
+        }
+    ]
+}
+-------------------------------------------------------------------------------------------------------
+|                               ListRequestedServiceQuotaChangeHistory                                |
++------------------------------------------+------+--------------+------------------------------------+
+|  ml.m5.large for spot training job usage |  5.0 |  CASE_CLOSED |  2026-10-27T11:38:14.043000-06:00  |
++------------------------------------------+------+--------------+------------------------------------+
+
+===== 3. rollback alarm: definition as code, then live state  (2026-12-02T18:06:56Z) =====
+{
+  "AlarmName": "northstar-churn-rollback-canary-latency",
+  "AlarmDescription": "Canary rollback trigger: canary p95 ModelLatency above 200 ms (200000 microseconds) for 3 consecutive 1-minute periods. On ALARM run deployment/configs/rollback-action.sh.",
+  "Namespace": "AWS/SageMaker",
+  "MetricName": "ModelLatency",
+  "Dimensions": [
+    {
+      "Name": "EndpointName",
+      "Value": "northstar-churn-prod"
+    },
+    {
+      "Name": "VariantName",
+      "Value": "canary"
+    }
+  ],
+  "ExtendedStatistic": "p95",
+  "Period": 60,
+  "EvaluationPeriods": 3,
+  "DatapointsToAlarm": 3,
+  "Threshold": 200000,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "notBreaching"
+}
+----------------------------------------------------------------------------------------------------------
+|                                             DescribeAlarms                                             |
++------------------------------------------+---------------+------+-----------+----+---------------------+
+|  northstar-churn-rollback-canary-latency |  ModelLatency |  p95 |  200000.0 |  3 |  INSUFFICIENT_DATA  |
++------------------------------------------+---------------+------+-----------+----+---------------------+
+
+===== 4. observed traffic split at 9:1  (2026-12-02T18:06:57Z) =====
+canary 20 / champion 180   (n=200)
