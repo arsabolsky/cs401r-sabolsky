@@ -56,9 +56,10 @@ resource "aws_glue_job" "transform" {
   }
   # Exactly the arguments transform.py reads with getResolvedOptions.
   default_arguments = {
-    "--database_name" = aws_glue_catalog_database.this.name
-    "--table_name"    = "customers"
-    "--output_path"   = "s3://${var.bucket_name}/processed/customers/"
+    "--database_name"  = aws_glue_catalog_database.this.name
+    "--table_name"     = "customers"
+    "--output_path"    = "s3://${var.bucket_name}/processed/customers/"
+    "--enable-metrics" = "true" # Lab 6: Glue job metrics for the pipeline dashboard layer
   }
 }
 
@@ -98,5 +99,6 @@ resource "aws_glue_job" "feature_engineer" {
     "--feature_group_name" = var.feature_group_name
     "--region"             = data.aws_region.current.name
     "--extra-py-files"     = "s3://${var.bucket_name}/${aws_s3_object.feature_engineering_module.key}"
+    "--enable-metrics"     = "true" # Lab 6: Glue job metrics for the pipeline dashboard layer
   }
 }

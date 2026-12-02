@@ -109,6 +109,17 @@ resource "aws_iam_policy" "this" {
         "Resource" : "${var.bucket_arn}/datacapture/*"
       },
       {
+        # Lab 6: the endpoint publishes CPU/memory/disk to /aws/sagemaker/Endpoints
+        # as this execution role. Without it the infrastructure widgets stay empty.
+        "Sid" : "EndpointInstanceMetrics",
+        "Effect" : "Allow",
+        "Action" : ["cloudwatch:PutMetricData"],
+        "Resource" : "*",
+        "Condition" : {
+          "StringEquals" : { "cloudwatch:namespace" : "/aws/sagemaker/Endpoints" }
+        }
+      },
+      {
         "Sid" : "S3BucketList",
         "Effect" : "Allow",
         "Action" : ["s3:ListBucket", "s3:GetBucketLocation"],
@@ -176,7 +187,11 @@ resource "aws_iam_policy" "data_engineer_policy" {
         "Sid" : "PipelineData",
         "Effect" : "Allow",
         "Action" : ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
-        "Resource" : ["${var.bucket_arn}/raw/*", "${var.bucket_arn}/processed/*", "${var.bucket_arn}/features/*"]
+        "Resource" : [
+          "${var.bucket_arn}/raw/*", "${var.bucket_arn}/processed/*", "${var.bucket_arn}/features/*",
+          # Lab 6: an overwrite re-run writes <parent>_$folder$ markers at the bucket root.
+          "${var.bucket_arn}/processed_$folder$", "${var.bucket_arn}/features_$folder$"
+        ]
       },
       {
         "Sid" : "BucketLevel",
@@ -207,6 +222,16 @@ resource "aws_iam_policy" "data_engineer_policy" {
         "Effect" : "Allow",
         "Action" : ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
         "Resource" : "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/aws-glue/*"
+      },
+      {
+        # Lab 6: Glue --enable-metrics job metrics are published as the job role.
+        "Sid" : "GlueJobMetrics",
+        "Effect" : "Allow",
+        "Action" : ["cloudwatch:PutMetricData"],
+        "Resource" : "*",
+        "Condition" : {
+          "StringEquals" : { "cloudwatch:namespace" : "Glue" }
+        }
       }
     ]
   })
@@ -267,4 +292,81 @@ resource "aws_iam_policy" "model_monitor_policy" {
 resource "aws_iam_role_policy_attachment" "model_monitor" {
   role       = aws_iam_role.model_monitor.name
   policy_arn = aws_iam_policy.model_monitor_policy.arn
+}
+
+# ── ModelMonitorExecution (Lab 6) ────────────────────────────────────────────
+# Service execution identity for the Evidently drift processing job. Unlike the
+# observer role above it can write reports (under monitoring/ only) and pull the
+# processing container. It has no CloudWatch write: metrics are published from
+# the operator's laptop by monitoring/publish_metrics.py.
+resource "aws_iam_role" "model_monitor_execution" {
+  name = "${var.project}-${var.environment}-ModelMonitorExecution"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "sagemaker.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+}
+
+resource "aws_iam_policy" "model_monitor_execution" {
+  name        = "${var.project}-${var.environment}-ModelMonitorExecutionPolicy"
+  description = "Evidently drift job: pull the sklearn image, read datacapture and monitoring, write monitoring reports"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "ECRPullProcessingImage"
+        Effect = "Allow"
+        Action = [
+          "ecr:GetAuthorizationToken",
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:BatchGetImage"
+        ]
+        Resource = "*"
+      },
+      {
+        Sid      = "S3BucketList"
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket", "s3:GetBucketLocation"]
+        Resource = var.bucket_arn
+      },
+      {
+        Sid    = "ReadCaptureBaselineAndCode"
+        Effect = "Allow"
+        Action = ["s3:GetObject"]
+        Resource = [
+          "${var.bucket_arn}/datacapture/*",
+          "${var.bucket_arn}/monitoring/*"
+        ]
+      },
+      {
+        Sid      = "WriteMonitoringReports"
+        Effect   = "Allow"
+        Action   = ["s3:PutObject", "s3:AbortMultipartUpload"]
+        Resource = "${var.bucket_arn}/monitoring/*"
+      },
+      {
+        Sid    = "CloudWatchLogs"
+        Effect = "Allow"
+        Action = [
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents",
+          "logs:DescribeLogStreams"
+        ]
+        Resource = "arn:aws:logs:*:*:log-group:/aws/sagemaker/*"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "model_monitor_execution" {
+  role       = aws_iam_role.model_monitor_execution.name
+  policy_arn = aws_iam_policy.model_monitor_execution.arn
 }

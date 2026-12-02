@@ -60,3 +60,8 @@ output "glue_feature_job_name" {
   description = "Name of the feature-engineer Glue job"
   value       = module.glue.feature_job_name
 }
+
+output "model_monitor_execution_role_arn" {
+  description = "ARN of the ModelMonitorExecution role (Lab 6 Evidently drift job)"
+  value       = module.iam.model_monitor_execution_role_arn
+}
