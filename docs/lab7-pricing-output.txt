@@ -1,0 +1,424 @@
+# Lab 7 rate card and usage evidence
+# Pulled 2026-12-02T23:22Z from account 573693339848 (read-only calls only)
+# Price List endpoint: --region us-east-1; priced region: regionCode=us-east-1
+
+===== 1. AWS Price List API (aws pricing get-products) =====
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Host:ml.m5.large' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Host:ml.m5.large  unit=Hrs  USD=0.1150000000
+  description="$0.115 per Hosting ml.m5.large hour in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Processing:ml.t3.medium' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Processing:ml.t3.medium  unit=Hrs  USD=0.0500000000
+  description="$0.05 per Processing ml.t3.medium hour in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Train:ml.m5.large' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Train:ml.m5.large  unit=Hrs  USD=0.1150000000
+  description="$0.115 per Training ml.m5.large hour in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-TrSpt:ml.m5.large' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Tsform:ml.m5.large' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Tsform:ml.m5.large  unit=Hrs  USD=0.1150000000
+  description="$0.115 per BatchTransform Job ml.m5.large hour in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-ETL-DPU-Hour' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-ETL-DPU-Hour  unit=DPU-Hour  USD=0.4400000000
+  description="$0.44 per Data Processing Unit-Hour for AWS Glue ETL job"
+
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Crawler-DPU-Hour' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Crawler-DPU-Hour  unit=DPU-Hour  USD=0.4400000000
+  description="$0.44 per Data Processing Unit-Hour for AWS Glue crawler"
+
+$ aws pricing get-products --service-code AWSGlue --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-ETL-Flex-DPU-Hour' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-ETL-Flex-DPU-Hour  unit=DPU-Hour  USD=0.2900000000
+  description="$0.29 per Data Processing Unit-Hour for AWS Glue Flex ETL job"
+
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=CW:MetricMonitorUsage' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=CW:MetricMonitorUsage  unit=Metrics  USD=0.1000000000
+  description="$0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)"
+  usagetype=CW:MetricMonitorUsage  unit=Metrics  USD=0.0500000000
+  description="$0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)"
+  usagetype=CW:MetricMonitorUsage  unit=Metrics  USD=0.3000000000
+  description="$0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)"
+  usagetype=CW:MetricMonitorUsage  unit=Metrics  USD=0.0200000000
+  description="$0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)"
+
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=CW:AlarmMonitorUsage' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=CW:AlarmMonitorUsage  unit=Alarms  USD=0.1000000000
+  description="$0.10 per alarm metric month (standard resolution) - US East (Northern Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-FeatureStore:ReadRequestUnits' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-FeatureStore:ReadRequestUnits  unit=ReadRequestUnits  USD=0.0000002500
+  description="$0.25 per million SageMaker Feature Store read request units in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-FeatureStore:WriteRequestUnits' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-FeatureStore:WriteRequestUnits  unit=WriteRequestUnits  USD=0.0000012500
+  description="$1.25 per million SageMaker Feature Store write request units in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-FeatureStore:TimedAndPITRStorage' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-FeatureStore:TimedAndPITRStorage  unit=GB-Mo  USD=0.4500000000
+  description="$0.45 per GB-Month of SageMaker Feature Store Storage in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-ServerlessInf:Mem-2GB' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-ServerlessInf:Mem-2GB  unit=seconds  USD=0.0000400000
+  description="$0.00004 per sec for Serverless Inference Mem-2GB in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=TimedStorage-ByteHrs' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=TimedStorage-ByteHrs  unit=GB-Mo  USD=0.0220000000
+  description="$0.022 per GB - next 450 TB / month of storage used"
+  usagetype=TimedStorage-ByteHrs  unit=GB-Mo  USD=0.0210000000
+  description="$0.021 per GB - storage used / month over 500 TB"
+  usagetype=TimedStorage-ByteHrs  unit=GB-Mo  USD=0.0230000000
+  description="$0.023 per GB - first 50 TB / month of storage used"
+
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=Requests-Tier1' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=Requests-Tier1  unit=Requests  USD=0.0000050000
+  description="$0.005 per 1,000 PUT, COPY, POST, or LIST requests"
+
+$ aws pricing get-products --service-code AmazonS3 --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=Requests-Tier2' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=Requests-Tier2  unit=Requests  USD=0.0000004000
+  description="$0.004 per 10,000 GET and all other requests"
+
+$ aws pricing get-products --service-code AmazonEC2 --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=NatGateway-Hours' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=NatGateway-Hours  unit=Hrs  USD=0.0450000000
+  description="$0.045 per NAT Gateway Hour"
+
+  usagetype=USE1-NovaPro-cache-write-input-token-count-custom-model  unit=1K tokens  USD=0.0000000000
+  description="$0.00 per 1K tokens for USE1-NovaPro-cache-write-input-token-count-custom-model in US East (N. Virginia)"
+  usagetype=USE1-Nova2.0Pro-input-image-token-count-cross-region-global  unit=1K tokens  USD=0.0012500000
+  description="$0.00125 per 1K token for Nova2.0Pro-input-image-token-count-cross-region-global in US East (N. Virginia)"
+  usagetype=USE1-TitanImageGeneratorG1-Custom-T2I-1024-Standard  unit=image  USD=0.0200000000
+  description="$0.02 per image for TitanImageGeneratorG1-Custom-T2I-1024-Standard in US East (N. Virginia)"
+  usagetype=USE1-Nova2.0Omni-output-image-token-count  unit=1K tokens  USD=0.0440000000
+  description="$0.044 per 1K tokens for USE1-Nova2.0Omni-output-image-token-count in US East (N. Virginia)"
+  usagetype=USE1-Nova2.0Omni-output-image-token-count-cross-region-global-batch  unit=1K tokens  USD=0.0200000000
+  description="$0.02 per 1K token for Nova2.0Omni-output-image-token-count-cross-region-global-batch in US East (N. Virginia)"
+$ aws pricing get-products --service-code CodeBuild --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Build-Min:Linux:g1.medium' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Build-Min:Linux:g1.medium  unit=minutes  USD=0.0100000000
+  description="AWS CodeBuild - Build minutes on build.general1.medium - US East (Northern Virginia)"
+
+$ aws pricing get-products --service-code awskms --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=us-east-1-KMS-Keys' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=us-east-1-KMS-Keys  unit=Keys  USD=1.0000000000
+  description="$1 per customer managed KMS key version in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonEC2 --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=NatGateway-Bytes' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=NatGateway-Bytes  unit=GB  USD=0.0450000000
+  description="$0.045 per GB Data Processed by NAT Gateways"
+
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=CW:CompositeAlarmMonitorUsage' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=CW:CompositeAlarmMonitorUsage  unit=Alarms  USD=0.5000000000
+  description="$0.50 per composite alarm month - US East (Northern Virginia)"
+
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=DashboardsUsageHour' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+
+$ aws pricing get-products --service-code AmazonCloudWatch --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=CW:Requests' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=CW:Requests  unit=Requests  USD=0.0000100000
+  description="$0.01 per 1,000 requests"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Processing:ml.m5.large' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Processing:ml.m5.large  unit=Hrs  USD=0.1150000000
+  description="$0.115 per Processing ml.m5.large hour in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonSageMaker --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-Host:ml.t2.medium' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-Host:ml.t2.medium  unit=Hrs  USD=0.0560000000
+  description="$0.056 per Hosting ml.t2.medium hour in US East (N. Virginia)"
+
+$ aws pricing get-products --service-code AWSLambda --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=Lambda-GB-Second' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=Lambda-GB-Second  unit=Lambda-GB-Second  USD=0.0000150000
+  description="AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-2"
+  usagetype=Lambda-GB-Second  unit=Lambda-GB-Second  USD=0.0000133334
+  description="AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-3"
+  usagetype=Lambda-GB-Second  unit=Lambda-GB-Second  USD=0.0000166667
+  description="AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-1"
+
+$ aws pricing get-products --service-code AWSLambda --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=Request' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=Request  unit=Requests  USD=0.0000002000
+  description="AWS Lambda - Total Requests - US East (Northern Virginia)"
+
+===== 2. Bedrock coverage check =====
+
+$ aws pricing get-products --service-code AmazonBedrock --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-NovaLite-input-tokens' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-NovaLite-input-tokens  unit=1K tokens  USD=0.0000600000
+  description="$0.00006 per 1K tokens for Nova Lite-input-tokens in us-east-1 (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonBedrock --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-NovaLite-output-tokens' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-NovaLite-output-tokens  unit=1K tokens  USD=0.0002400000
+  description="$0.00024 per 1K tokens for Nova Lite-output-tokens in us-east-1 (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonBedrock --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-NovaPro-input-tokens' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-NovaPro-input-tokens  unit=1K tokens  USD=0.0008000000
+  description="$ 0.0008 per 1K tokens for Nova Pro-input-tokens in us-east-1 (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonBedrock --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-NovaPro-output-tokens' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-NovaPro-output-tokens  unit=1K tokens  USD=0.0032000000
+  description="$ 0.0032 per 1K tokens for Nova Pro-output-tokens in us-east-1 (N. Virginia)"
+
+$ aws pricing get-products --service-code AmazonBedrock --region us-east-1 \
+    --filters \
+      'Type=TERM_MATCH,Field=usagetype,Value=USE1-TitanEmbeddingV2-Text-input-tokens' \
+      'Type=TERM_MATCH,Field=regionCode,Value=us-east-1' \
+    --query 'PriceList' --output json
+  usagetype=USE1-TitanEmbeddingV2-Text-input-tokens  unit=1K tokens  USD=0.0000200000
+  description="$0.00002 per 1K tokens for TitanEmbeddingsV2-Text-input-tokens in US East"
+
+$ aws pricing get-attribute-values --service-code AmazonBedrock --attribute-name usagetype \
+    --region us-east-1 --query 'AttributeValues[].Value' --output text | tr '\t' '\n' | grep -i haiku
+USE1-Claude3Haiku-input-tokens
+USW2-Claude3Haiku-input-tokens
+
+Result: the only Claude Haiku entries are Claude 3 Haiku input tokens. No Claude Haiku 4.5
+entry and no Claude output-token price exists in the Price List. Haiku 4.5 is billed via AWS
+Marketplace (Cost Explorer usage type USE1-MP:USE1_InputTokenCount-Units / OutputTokenCount).
+
+===== 3. Cost Explorer UsageQuantity (cross-check of usage, not dollars) =====
+
+$ aws ce get-cost-and-usage --time-period Start=2026-10-01,End=2026-11-01 --granularity MONTHLY \
+    --metrics UsageQuantity UnblendedCost --group-by Type=DIMENSION,Key=USAGE_TYPE --region us-east-1
+usage_type	usage_quantity	unit	unblended_cost_usd
+CW:AlarmMonitorUsage	0.0630600333	Alarms	0
+CW:MetricMonitorUsage	0.002688172	Metrics	0
+CW:Requests	6	Requests	0
+DataTransfer-In-Bytes	0.0682320908	GB	0
+DataTransfer-Out-Bytes	0.0243253773	GB	0
+DataTransfer-Regional-Bytes	0.1249819178	GB	0
+DeliveryAttempts-SMTP	1	Notifications	0
+Global-Bucket-Hrs-FreeTier	0.048387094	Bucket-Mo	0
+NatGateway-Bytes	0.9252480445	GB	-0.0000000007
+NatGateway-Hours	60	Hrs	0
+ReadRequestUnits	115	ReadRequestUnits	0
+Requests-RBP	1	Requests	0
+Requests-Tier1	697	Requests	0
+Requests-Tier2	3405	Requests	0
+TagStorage-TagHrs	1.25806451	Tag-Mo	0
+TimedStorage-ByteHrs	0.004849889	GB-Month	-0.0000000001
+USE1-APE1-AWS-In-Bytes	0.0000004102	GB	0
+USE1-APS1-AWS-In-Bytes	0.0000054919	GB	0
+USE1-APS2-AWS-In-Bytes	0.000000298	GB	0
+USE1-APS3-AWS-In-Bytes	0.00000004	GB	0
+USE1-AWSSecretsManagerAPIRequest	1	API Requests	0
+USE1-Build-Min:Linux:g1.medium	17	Minutes	0
+USE1-CAN1-AWS-In-Bytes	0.0000000968	GB	0
+USE1-Catalog-Request	287	Requests	0
+USE1-Catalog-Storage	0.2849460206	Obj-Month	0
+USE1-Crawler-DPU-Hour	0.428723	DPU-Hour	0
+USE1-DataProcessing-Bytes	0.0054874272	GB	0
+USE1-DataScannedInTB	0.00007	TB	0
+USE1-ETL-DPU-Hour	0.653889	DPU-Hour	0
+USE1-EUC1-AWS-In-Bytes	0.000000935	GB	0
+USE1-EUW2-AWS-In-Bytes	0.0000000484	GB	0
+USE1-FeatureStore:ReadRequestUnits	2	ReadRequestUnits	0
+USE1-FeatureStore:TimedAndPITRStorage	0.0001901269	GB-Month	-0.0000000194
+USE1-FeatureStore:WriteRequestUnits	39996	WriteRequestUnits	0
+USE1-MP:USE1_InputTokenCount-Units	0.030951	1M tokens	0
+USE1-MP:USE1_OutputTokenCount-Units	0.00506	1M tokens	0
+USE1-NovaLite-input-tokens	157.931	1K tokens	0
+USE1-NovaLite-output-tokens	16.358	1K tokens	0
+USE1-NovaPro-input-tokens	190.079	1K tokens	0
+USE1-NovaPro-output-tokens	23.135	1K tokens	0
+USE1-PublicIPv4:IdleAddress	0.176667	Hrs	0
+USE1-PublicIPv4:InUseAddress	54.330556	Hrs	0
+USE1-Resource-Operation-Count	18	Count	0
+USE1-TimedStorage-ByteHrs	0.0000309721	GB-Month	-0.000000007
+USE1-TitanEmbeddingV2-Text-input-tokens	93.438	1K tokens	0
+USE1-UGW1-AWS-In-Bytes	0.0000000484	GB	0
+USE1-USE2-AWS-In-Bytes	0.0000173399	GB	0
+USE1-USE2-AWS-Out-Bytes	0.0000000885	GB	0
+USE1-USW2-AWS-In-Bytes	0.0000004387	GB	0
+USE1-actionExecutionMinute	27	Minutes	0
+USE2-Catalog-Request	62	Requests	0
+USE2-Requests-Tier1	2	Requests	0
+USW2-Requests-Tier1	1	Requests	0
+USW2-USE1-AWS-Out-Bytes	0.00000008	GB	0
+WriteRequestUnits	109	WriteRequestUnits	0
+us-east-1-KMS-Requests	770	Requests	0
+
+$ aws ce get-cost-and-usage --time-period Start=2026-11-01,End=2026-12-01 --granularity MONTHLY \
+    --metrics UsageQuantity UnblendedCost --group-by Type=DIMENSION,Key=USAGE_TYPE --region us-east-1
+usage_type	usage_quantity	unit	unblended_cost_usd
+CW:AlarmMonitorUsage	0.00104166	Alarms	0
+CW:MetricMonitorUsage	0.0013888889	Metrics	0
+CW:Requests	6	Requests	0
+DataTransfer-In-Bytes	0.0131693934	GB	0
+DataTransfer-Out-Bytes	0.0171457087	GB	0
+DataTransfer-Regional-Bytes	0.0318917041	GB	0
+DeliveryAttempts-SMTP	4	Notifications	0
+Global-Bucket-Hrs-FreeTier	0.041666667	Bucket-Mo	0
+NatGateway-Bytes	0.1808990883	GB	-0.0000000001
+NatGateway-Hours	2	Hrs	0
+ReadRequestUnits	16	ReadRequestUnits	0
+Requests-Tier1	337	Requests	0
+Requests-Tier2	332	Requests	-0
+TimedStorage-ByteHrs	0.0024089	GB-Month	0
+USE1-APE1-AWS-In-Bytes	0.0000000373	GB	0
+USE1-APS1-AWS-In-Bytes	0.0000001043	GB	0
+USE1-Build-Min:Linux:g1.medium	23	Minutes	0
+USE1-Catalog-Request	104	Requests	0
+USE1-Catalog-Storage	0.0055555556	Obj-Month	0
+USE1-Crawler-DPU-Hour	0.118944	DPU-Hour	0
+USE1-DataProcessing-Bytes	0.0008224399	GB	0
+USE1-ETL-DPU-Hour	0.163333	DPU-Hour	0
+USE1-FeatureStore:WriteRequestUnits	9999	WriteRequestUnits	0
+USE1-PublicIPv4:IdleAddress	0.050555	Hrs	0
+USE1-PublicIPv4:InUseAddress	1.143056	Hrs	0
+USE1-Resource-Operation-Count	14	Count	0
+USE1-TimedStorage-ByteHrs	0.0000161275	GB-Month	0
+USE1-TrSpt:ml.m5.large	0.06222221	Hrs	0
+USE1-Train:VolumeUsage.gp2	0.0068171297	GB-Month	0
+USE1-USE2-AWS-In-Bytes	0.000000339	GB	0
+USE1-actionExecutionMinute	31	Minutes	0
+USE2-Catalog-Request	60	Requests	0
+USE2-Requests-Tier1	4	Requests	0
+USE2-Vectors-Request-Tier1	1	Requests	0
+USW2-Requests-Tier1	1	Requests	0
+USW2-USE1-AWS-Out-Bytes	0.00000008	GB	0
+WriteRequestUnits	19	WriteRequestUnits	0
+us-east-1-KMS-Requests	166	Requests	0
+
+December 2026 (Labs 5-6 re-runs on 2026-12-02) had not reached Cost Explorer when pulled;
+that usage comes from logged evidence (section 4).
+
+===== 4. Logged usage from this account =====
+
+$ aws sagemaker describe-training-job ... (all 7 pipeline training jobs)
+pipelines-ufsc61msiwcn-TrainChurnModel-RYrmtd9h4c	2026-12-02T12:53:50.627000-07:00	ml.m5.large	True	140	53
+pipelines-p42sgea1v58t-TrainChurnModel-s2KLDqcMog	2026-12-02T10:57:56.633000-07:00	ml.m5.large	True	149	57
+pipelines-bbsdvgepy1w0-TrainChurnModel-7WNj10k0DU	2026-12-02T10:57:49.703000-07:00	ml.m5.large	True	145	44
+pipelines-ikq2gqphtdep-TrainChurnModel-WGtC72amZq	2026-11-05T00:04:53.640000-07:00	ml.m5.large	True	144	49
+pipelines-lkg6r9wk0s21-TrainChurnModel-lQ31zeOrWF	2026-11-04T23:51:50.430000-07:00	ml.m5.large	True	150	66
+pipelines-jvuy0ln8eoz0-TrainChurnModel-c8XSiziJSA	2026-11-04T23:41:24.642000-07:00	ml.m5.large	True	140	48
+pipelines-40hscw05xgaa-TrainChurnModel-CptAkv0rp7	2026-11-04T23:33:15.501000-07:00	ml.m5.large	True	155	61
+
+Glue ExecutionTimeSeconds per pass (2 x G.1X workers = 2 DPU; DPU-s = 2 x seconds):
+  Lab 4 (2026-10-26): transform 102 + feature-engineer 192 = 294 s -> 588 DPU-s  (docs/lab4-data-refresh-output.txt)
+  Lab 5 (2026-12-02): transform 107 + feature-engineer 178 = 285 s -> 570 DPU-s  (Lab 5 rebuild run log)
+  Lab 6 (2026-12-02): transform 112 + feature-engineer 173 = 285 s -> 570 DPU-s  (docs/lab6-monitoring-output.txt section 7)
+  Cross-check: Nov CE USE1-ETL-DPU-Hour 0.163333 = 588 DPU-s = the single Lab 4 pass.
