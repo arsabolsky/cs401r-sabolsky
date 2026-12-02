@@ -100,6 +100,15 @@ resource "aws_iam_policy" "this" {
         ]
       },
       {
+        # Lab 5: the endpoint writes data capture as its execution role (this
+        # one). Without this statement capture fails silently: the endpoint is
+        # InService, EnableCapture is true, and nothing is ever written.
+        "Sid" : "S3DataCaptureWrite",
+        "Effect" : "Allow",
+        "Action" : ["s3:PutObject", "s3:AbortMultipartUpload"],
+        "Resource" : "${var.bucket_arn}/datacapture/*"
+      },
+      {
         "Sid" : "S3BucketList",
         "Effect" : "Allow",
         "Action" : ["s3:ListBucket", "s3:GetBucketLocation"],

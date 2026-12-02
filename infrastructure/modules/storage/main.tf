@@ -102,5 +102,11 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
     expiration {
       days = 7
     }
+    # Lab 5: on a versioned bucket, expiring only hides the object behind a
+    # delete marker. Permanently delete the hidden version a day later so
+    # captured inputs and scores are really gone (privacy assessment, Task 4).
+    noncurrent_version_expiration {
+      noncurrent_days = 1
+    }
   }
 }
