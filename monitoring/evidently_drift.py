@@ -84,11 +84,20 @@ FEATURE_COLUMNS = [
 # asks you to choose the test and threshold for each feature you monitor and
 # justify the choice -- edit this to match your plan.
 DRIFT_PLAN = {
+    # PSI (a distance) on the three recency/frequency/monetary features the
+    # model leans on most -- the "top 3" the Task 1 model layer watches.
+    # 0.2 is the conventional "significant shift" line for PSI.
     "days_since_last_purchase": ("psi", 0.2),
-    "purchase_frequency_30d":   ("psi", 0.2),
-    "avg_order_value":          ("psi", 0.2),
-    "category_diversity_score": ("ks", 0.05),
-    "total_spend_90d":          ("ks", 0.05),
+    "purchase_frequency_90d":   ("psi", 0.2),
+    "total_spend_90d":          ("psi", 0.2),
+    # KS (a p-value) on continuous spend/tenure features. At ~2,700 captured
+    # rows KS detects trivially small shifts at p < 0.05, so the plan uses the
+    # stricter 0.01 to keep it a signal rather than a constant alarm.
+    "avg_order_value":          ("ks", 0.01),
+    "customer_tenure_days":     ("ks", 0.01),
+    # Jensen-Shannon (a bounded distance, 0..1) on the bounded mix features.
+    "category_diversity_score": ("jensenshannon", 0.1),
+    "online_to_store_ratio":    ("jensenshannon", 0.1),
 }
 
 IN_BASE = "/opt/ml/processing/input/baseline"
@@ -96,10 +105,15 @@ IN_CAP = "/opt/ml/processing/input/capture"
 OUT = "/opt/ml/processing/output"
 
 
+# Evidently test names by the KIND of number they return. drift_direction()
+# needs the kind, not the name, so every test in DRIFT_PLAN must be in one set.
+DISTANCE_TESTS = {"psi", "jensenshannon", "wasserstein", "kl_div", "hellinger", "tvd"}
+PVALUE_TESTS = {"ks", "chisquare", "z", "t_test", "mannw", "anderson",
+                "cramer_von_mises", "fisher_exact", "g_test", "epps_singleton"}
+
+
 def drift_direction(method: str, value: float, threshold: float) -> bool:
     """Return True if this value means DRIFT, respecting each test's semantics.
-
-    TODO (Lab 6 Task 1): implement this function.
 
     `method` is the Evidently test name from DRIFT_PLAN ("psi", "ks", ...),
     `value` is the number Evidently returned for that feature, and `threshold`
@@ -113,9 +127,15 @@ def drift_direction(method: str, value: float, threshold: float) -> bool:
     run_evidently_job.py refuses to launch while this function still raises
     NotImplementedError.
     """
-    raise NotImplementedError(
-        "drift_direction() is not implemented -- see the TODO in "
-        "monitoring/evidently_drift.py")
+    method = method.lower()
+    if method in DISTANCE_TESTS:
+        return value > threshold      # distance/statistic: rises with drift
+    if method in PVALUE_TESTS:
+        return value < threshold      # p-value: falls with drift
+    # Unknown test: refuse rather than guess a direction. A wrong guess is the
+    # silent inversion described above, so an error here is the safe failure.
+    raise ValueError(f"drift_direction(): no known direction for test {method!r}; "
+                     f"add it to DISTANCE_TESTS or PVALUE_TESTS")
 
 
 def load_baseline(path: str) -> pd.DataFrame:
@@ -255,7 +275,7 @@ def main() -> int:
                 "feature": col, "method": method,
                 "value": value, "threshold": threshold,
                 "detail": (f"{method.upper()} {value:.4f} "
-                           f"{'<' if method == 'ks' else '>'} {threshold}"),
+                           f"{'<' if method.lower() in PVALUE_TESTS else '>'} {threshold}"),
             })
 
     summary = {
