@@ -1,0 +1,53 @@
+{
+  "baseline_records": 6999,
+  "captured_records": 2733,
+  "features_evaluated": 7,
+  "underpowered_window": false,
+  "drift_detected": false,
+  "violation_count": 0,
+  "violations": [],
+  "per_feature": {
+    "days_since_last_purchase": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 0.008452527710093959,
+      "drifted": false
+    },
+    "purchase_frequency_90d": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 0.007719340623955718,
+      "drifted": false
+    },
+    "total_spend_90d": {
+      "method": "psi",
+      "threshold": 0.2,
+      "value": 0.005424618163442045,
+      "drifted": false
+    },
+    "avg_order_value": {
+      "method": "ks",
+      "threshold": 0.01,
+      "value": 0.5495996578073029,
+      "drifted": false
+    },
+    "customer_tenure_days": {
+      "method": "ks",
+      "threshold": 0.01,
+      "value": 0.34865620384077783,
+      "drifted": false
+    },
+    "category_diversity_score": {
+      "method": "jensenshannon",
+      "threshold": 0.1,
+      "value": 0.019267820261171163,
+      "drifted": false
+    },
+    "online_to_store_ratio": {
+      "method": "jensenshannon",
+      "threshold": 0.1,
+      "value": 0.036321477851469566,
+      "drifted": false
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "metrics": [
+    {
+      "id": "dbca429d06e7fc1ff624605c315db8df",
+      "metric_name": "ValueDrift(column=days_since_last_purchase,method=psi,threshold=0.2)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "days_since_last_purchase",
+        "method": "psi",
+        "threshold": 0.2
+      },
+      "value": 0.008452527710093959
+    },
+    {
+      "id": "ac405e92e82fadca0ba9c8d548869315",
+      "metric_name": "ValueDrift(column=purchase_frequency_90d,method=psi,threshold=0.2)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "purchase_frequency_90d",
+        "method": "psi",
+        "threshold": 0.2
+      },
+      "value": 0.007719340623955718
+    },
+    {
+      "id": "913a3b73791c747300f88d9f3a436968",
+      "metric_name": "ValueDrift(column=total_spend_90d,method=psi,threshold=0.2)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "total_spend_90d",
+        "method": "psi",
+        "threshold": 0.2
+      },
+      "value": 0.005424618163442045
+    },
+    {
+      "id": "2f64b93842a1de79e31659f149743cc8",
+      "metric_name": "ValueDrift(column=avg_order_value,method=ks,threshold=0.01)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "avg_order_value",
+        "method": "ks",
+        "threshold": 0.01
+      },
+      "value": 0.5495996578073029
+    },
+    {
+      "id": "38bff3186f1df96a4b9af4633e9f3a3c",
+      "metric_name": "ValueDrift(column=customer_tenure_days,method=ks,threshold=0.01)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "customer_tenure_days",
+        "method": "ks",
+        "threshold": 0.01
+      },
+      "value": 0.34865620384077783
+    },
+    {
+      "id": "02d1e3a525120b33b6ac6f27242a8559",
+      "metric_name": "ValueDrift(column=category_diversity_score,method=jensenshannon,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "category_diversity_score",
+        "method": "jensenshannon",
+        "threshold": 0.1
+      },
+      "value": 0.019267820261171163
+    },
+    {
+      "id": "b7020b1c3c89ae9867bd8453246d2399",
+      "metric_name": "ValueDrift(column=online_to_store_ratio,method=jensenshannon,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "online_to_store_ratio",
+        "method": "jensenshannon",
+        "threshold": 0.1
+      },
+      "value": 0.036321477851469566
+    },
+    {
+      "id": "8a8b69ee77cd8773c291cf3f6f78d5f0",
+      "metric_name": "DriftedColumnsCount(drift_share=0.3)",
+      "config": {
+        "type": "evidently:metric_v2:DriftedColumnsCount",
+        "drift_share": 0.3
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    }
+  ],
+  "tests": []
+}
