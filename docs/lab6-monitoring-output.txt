@@ -87,3 +87,8 @@ northstar-dev-p4-endpoint-memory-high	MemoryUtilization	85.0	OK
 
 ===== 11. Dashboard  (2026-12-02T20:18:34Z) =====
 NorthStar-AI-Platform	2026-12-02T13:08:53-07:00
+
+===== 12. After teardown: live API  (2026-12-02T22:40:00Z) =====
+endpoints:               0
+running processing jobs: 0
+northstar alarms:        0
