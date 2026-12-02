@@ -129,3 +129,8 @@ canary 20 / champion 180   (n=200)
 champion	9.0
 canary	0.0
 champion 100   (n=100)
+
+===== 6. after teardown: live API  (2026-12-02T19:11:45Z) =====
+endpoints:        0
+endpoint configs: 0
+scalable targets: 0
