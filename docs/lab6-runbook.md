@@ -94,8 +94,8 @@ fairness are measured on a weekly labeled sample, 13 weeks per quarter.
 | **Fairness** | Recall@10% gap across loyalty tiers ≤ 10 pp | Weeks within the gap threshold / total weeks | **1 week over 10 pp per quarter** (92.3%) | Freeze model promotions and open Runbook D after **any single week with a gap > 15 pp**, or a **2nd week over 10 pp in the same quarter** |
 
 Why the latency SLO (20 ms) is far below the latency alert (200 ms): the SLO is a promise
-spent down over a month; the alert is the point to wake someone. Steady-state p95 is about
-4–7.5 ms, so 20 ms keeps a ~3–5× margin yet is still breached by our own deploys — which is
+spent down over a month; the alert is the point to wake someone. Measured champion p95 is about
+4–9 ms (4,300–9,200 µs on ml.t2.medium, 2026-12-02), so 20 ms keeps a ~2–5× margin yet is still breached by our own deploys — which is
 why the error budget, not the alert, governs deployment freezes. The quality target is 0.25
 (the Lab 4 promotion gate), not higher, because the top-10% budget caps recall near 0.45
 and the shipped model measured 0.33; an SLO it fails at launch would be ignored. Weekly
@@ -206,7 +206,7 @@ quality and fairness samples use labels from predictions made 90 days earlier.
 
 ### Resolution Verification
 - `northstar-dev-p1-latency-p95-500ms` and `northstar-dev-p2-latency-p95-200ms` both return
-  to **OK**, and champion p95 `ModelLatency` is back in its normal range (**4,000–8,000 µs**)
+  to **OK**, and champion p95 `ModelLatency` is back in its measured normal range (**4,000–10,000 µs** on ml.t2.medium)
   for 30 consecutive minutes.
 - `Invocation5XXErrors` Sum is 0 over the same 30 minutes; if Option B was used, the
   fallback-score count returns to 0.
