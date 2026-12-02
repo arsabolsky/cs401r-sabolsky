@@ -1,0 +1,23 @@
+{
+  "AlarmName": "northstar-churn-rollback-canary-latency",
+  "AlarmDescription": "Canary rollback trigger: canary p95 ModelLatency above 200 ms (200000 microseconds) for 3 consecutive 1-minute periods. On ALARM run deployment/configs/rollback-action.sh.",
+  "Namespace": "AWS/SageMaker",
+  "MetricName": "ModelLatency",
+  "Dimensions": [
+    {
+      "Name": "EndpointName",
+      "Value": "northstar-churn-prod"
+    },
+    {
+      "Name": "VariantName",
+      "Value": "canary"
+    }
+  ],
+  "ExtendedStatistic": "p95",
+  "Period": 60,
+  "EvaluationPeriods": 3,
+  "DatapointsToAlarm": 3,
+  "Threshold": 200000,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "notBreaching"
+}
