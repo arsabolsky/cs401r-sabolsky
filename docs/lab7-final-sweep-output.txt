@@ -1,0 +1,57 @@
+# Lab 7 final teardown sweep - 2026-12-02T23:30Z, account 573693339848
+
+$ bash scripts/teardown-lab6.sh
+NorthStar Lab 6 teardown - account 573693339848, region us-east-1
+started 2026-12-02T23:30:02Z
+
+
+1 - Monitoring schedules (delete before the endpoint)
+  OK    none found
+
+2 - In-flight monitoring processing jobs
+  OK    none running
+
+3 - Auto-scaling targets
+  OK    none registered
+
+4 - Endpoint and its dependencies
+  OK    endpoint northstar-churn-prod not present
+
+5 - CloudWatch alarms
+  OK    none found
+
+5b - CloudWatch anomaly detectors (orphaned by terraform destroy)
+  OK    none found
+
+6 - Captured inference data (retained by design)
+  OK    0 capture object(s) left in s3://northstar-dev-data-573693339848/datacapture/ (7-day lifecycle)
+  OK    0 monitoring artifact(s) retained under s3://northstar-dev-data-573693339848/monitoring/
+
+7 - Verification (independent all-region sweep)
+  OK    us-east-1 clean
+  OK    us-east-2 clean
+  OK    us-west-1 clean
+  OK    us-west-2 clean
+  OK    eu-west-1 clean
+  OK    eu-central-1 clean
+  OK    ap-southeast-1 clean
+  OK    ap-northeast-1 clean
+
+TEARDOWN COMPLETE - nothing is billing hourly.
+finished 2026-12-02T23:31:02Z
+evidence written to docs/lab6-teardown-output.txt
+
+===== Independent per-region check =====
+us-east-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+us-east-2 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+us-west-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+us-west-2 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+eu-west-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+eu-central-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+ap-south-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+ap-southeast-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+ap-northeast-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+ca-central-1 endpoints=0 configs=0 models=0 schedules=0 processing_inprogress=0 scalable_targets=0 anomaly_detectors=0 nat=0 unattached_eips=0
+
+Note: teardown-lab6.sh also rewrites docs/lab6-teardown-output.txt; that change was reverted so
+Lab 6's graded evidence stays as committed. This file is the Lab 7 record of the final sweep.
